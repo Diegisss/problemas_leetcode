@@ -1,23 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Freeman&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oleo+Script:wght@400;700&family=Pirata+One&family=Rubik+Bubbles&family=Rubik+Dirt&family=Rubik+Glitch&family=Saira+Stencil:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Freeman&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oleo+Script:wght@400;700&family=Pirata+One&family=Rubik+Bubbles&family=Rubik+Dirt&family=Rubik+Glitch&family=Saira+Stencil:ital,wght@0,100..900;1,100..900&display=swap');
+
 .titulo {
     font-family: 'Saira Stencil';
     color: #2C2520;
     font-size: 4.5rem;
     text-align: center;
-} 
+}
+
 .subtitulo {
     font-family: 'Oleo Script', cursive;
     color: #5C5046;
     font-size: 2.5rem;
     text-align: center;
 }
+
 .texto {
     font-family: 'Montserrat';
     color: #4D443B;
     font-size: 1rem;
     text-align: justify;
 }
+
 .tituloimagen {
     font-family: 'Oleo Script';
     color: #2C2520;
@@ -25,7 +29,8 @@
     text-align: center;
     padding-top: 3px;
 }
-.textoimagen{
+
+.textoimagen {
     font-family: 'Montserrat';
     color: #4D443B;
     font-size: 0.8rem;
@@ -34,32 +39,38 @@
     padding-left: 10px;
     padding-right: 10px;
 }
+
 section {
     background-color: #F3EFE7;
     padding: 2rem;
     margin-top: 2rem;
     border-radius: 10px;
 }
-.enlace{
+
+.enlace {
     color: #5E4B3C;
     background-color: #EADBC8;
     text-decoration: none;
     padding: 6px 12px;
     border-radius: 5px;
 }
+
 .enlace:visited {
     color: #7A6F66;
     background-color: #EFE9E1;
-} 
-.enlace:hover{
+}
+
+.enlace:hover {
     color: #2C2520;
     background-color: #D5C4B0;
 }
-.enlace:active{
+
+.enlace:active {
     color: #FDFBF7;
     background-color: #8A6B4E;
 }
-.imagenestilo{
+
+.imagenestilo {
     background-color: #FCFAFA;
     border: 1px solid #D5C4B0;
     padding: 12px;
@@ -68,27 +79,32 @@ section {
     aspect-ratio: 4/3;
     object-fit: cover;
 }
-.imagen{
+
+.imagen {
     width: 100%;
     aspect-ratio: 4/3;
     object-fit: cover;
 }
-.animacion{
+
+.animacion {
     transform-style: preserve-3d;
     position: relative;
     transition: 1s;
     aspect-ratio: 1296/972;
 }
-.tarjeta{
+
+.tarjeta {
     perspective: 500px;
 }
-.delante{
+
+.delante {
     position: absolute;
     height: 100%;
     width: 100%;
     backface-visibility: hidden;
 }
-.atras{
+
+.atras {
     position: absolute;
     backface-visibility: hidden;
     height: 100%;
@@ -98,15 +114,18 @@ section {
     background-color: #C0B7AF;
 
 }
-.giro{
+
+.giro {
     transform: rotateY(-180deg);
 }
-.textopie{
+
+.textopie {
     font-family: 'Lora';
     color: #5C5046;
     font-size: 1rem;
     text-align: center;
 }
+
 .etiqueta {
     display: block;
     font-family: 'Montserrat';
@@ -114,6 +133,7 @@ section {
     color: #4D443B;
     margin-bottom: 6px;
 }
+
 .entrada {
     width: 100%;
     background-color: #FDFBF7;
@@ -125,18 +145,22 @@ section {
     color: #4D443B;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
+
 .entrada::placeholder {
     color: #A69B8F;
 }
+
 .entrada:focus {
     outline: none;
     border-color: #8A6B4E;
     box-shadow: 0 0 0 3px rgba(138, 107, 78, 0.2);
 }
+
 textarea.entrada {
     min-height: 140px;
     resize: vertical;
 }
+
 .boton-enviar {
     background-color: #2C2520;
     color: #FDFBF7;
@@ -148,6 +172,21 @@ textarea.entrada {
     cursor: pointer;
     transition: background-color 0.2s;
 }
+
 .boton-enviar:hover {
     background-color: #4A4036;
+}
+
+@media (max-width: 768px){
+    section {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .tarjeta {
+        width: 100%;
+        max-width: 350px;
+        align-self: center;
+    }
 }
