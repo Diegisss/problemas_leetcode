@@ -177,16 +177,20 @@ textarea.entrada {
     background-color: #4A4036;
 }
 
-@media (max-width: 768px){
-    section {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
+@media (max-width: 767px) {
+    .titulo {
+        font-size: 2.2rem;
     }
 
-    .tarjeta {
+    .flex-grow-1 {
         width: 100%;
-        max-width: 350px;
-        align-self: center;
+    }
+
+    .flex-shrink-0 {
+        max-width: 100%;
+    }
+
+    pre {
+        overflow-x: auto;
     }
 }
