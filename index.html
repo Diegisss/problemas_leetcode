@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es" style="scrollbar-gutter: auto;">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolución de Problemas en LeetCode</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/rutina.js" defer></script>
+
+    <style>
+        .menu-item:hover,
+        .menu-item:focus {
+            background-color: #D9CCB8;
+            color: #D9CCB8;
+        }
+    </style>
+
+</head>
+
+<body class="d-flex flex-column min-vh-100" style="background-color: #FDFBF7;">
+    <header>
+        
+    </header>
+
+
+    <main class="container flex-grow-1 pb-8">
+        <p class="titulo">RESOLUCIÓN DE PROBLEMAS EN LEETCODE</p>
+        <section>
+            <p class="texto">En este pagina resolveremos ejercicios de la plataforma de leetcode, antes de
+                comenzar quisiera presentarme:</p>
+            <p class="texto">Hola, me llamo Diego y actualmente estoy cursando la carrera de Ingenieria en Sistemas
+                computacionales,
+                hice esta pagina porque unos de mis pasatiempos es la programacion y encontre una pagina la cual puedo
+                realizar pequeños retos de programacion, de all topics, programacion competitiva, base de datos,
+                algoritmos, etc.</p>
+            <p class="texto">Entonces, el objetivo de esta pagina es resolver o mas bien, explicar ejercicios que yo
+                personalmente he resuelto durante un tiempo en la plataforma, cada ejercicio estara catalogado con un
+                nivel de dificultad
+                desde el mas facil, medio hasta el mas dificil, entonces, encontraras soluciones a ciertos ejercicios.
+            </p>
+            <p class="texto">Actualmente estoy dominando lenguajes como JavaScript, esto con el fin de que conozca este
+                lenguaje y logre dominarlo, al final, a la especialidad que me quiero dedicar es a la Programacion Web
+            </p>
+        </section>
+        <p class="subtitulo">EJERCICIOS</p>
+
+        <section>
+            <p class="subtitulo">1.TWO SUM</p>
+            <div class="d-flex flex-column md:flex-row align-items-start gap-4">
+                <div class="flex-grow-1">
+                    <p class="texto"><strong>Dificultad:</strong> Fácil</p>
+                    <p class="texto"><strong>Categorias:</strong> Hash Table | Array</p>
+                    <p class="texto"><strong>Descripcion:</strong></p>
+                    <p class="texto">Este ejercicio es un clasico que todo programador debe de conocer el problema
+                        numero 1 de
+                        LeetCode y bueno, el objetivo es bastante sencillo: encontrar dos números dentro de un arreglo
+                        que
+                        sumen un valor en concreto, aunque la fuerza bruta con un doble ciclo anidado lo
+                        resuelve fácilmente, aqui el reto verdadero es lograrlo dando una sola vuelta al
+                        arreglo, si nos volvemos un poco analiticos es la introducción ideal a las estructuras de datos,
+                        ya que demuestra cómo el uso de un
+                        objeto en JavaScript (con objeto me refiero a un Hash map) baja la complejidad de tiempo a O(n)
+                        y acelera drásticamente la
+                        ejecución.</p>
+                    <p class="texto"><strong>Explicacion:</strong></p>
+                    <p class="texto">Es bastante sencillo, nos dan un arreglo de numeros, por ejemplo
+                        <code>[2, 7, 11, 15]</code> y el numero que estamos buscando, por ejemplo
+                        <code>objetivo=9</code>entonces lo que realmente queremos es encontrar las posiciones en las que
+                        estan los dos numeros que sumados nos den el objetivo, en los ejemplos la respuesta seria
+                        <code>[0,1]</code> porque el 2 y el 7 sumados nos van a dar 9
+                    </p>
+                    <p class="texto">Siguiendo lo que me dijo mi logica fue <strong>A+B=objetivo</strong>. Entonces si
+                        esoy iterando y ahorita me encuentro en el numero <strong>A</strong>, solo necesito buscar a
+                        <strong>B</strong> que basicamente para calcularlo seria tan sencillo como hacer
+                        <strong>objetivo - A</strong>.
+                    </p>
+                    <ul>
+                        <li class="texto"><strong>Forma por fuerza bruta: COMPLEJIDAD <em>O(n²)</em>.</strong>Lo primero
+                            que se
+                            nos ocurre es
+                            meter un ciclo anidado <code>for</code>. Tomamos un numero y lo vamos comparando con todos
+                            los demas, pero NOOOOOO, esto es super lentisimo y poco optimo si contamos con miles de
+                            datos. MAAAAL</li>
+                        <li class="texto"><strong>Forma optima Hash Map: COMPLEJIDAD <em>O(n)</em></strong>Decidi usar
+                            un objeto
+                            vacio como si
+                            fuera mi memoria, por cada numero que leo, calculo cuanto me falta para el objetivo, reviso
+                            mi objetivo y digo: <em>¿Ya pase por este numero antes?</em>. Si la respuesta es un sí,
+                            LISTO, y devolvemos las posiciones, en caso de que sea un No, entonces guardo el numero y
+                            sigo avanzando. Esta es una forma para resolverlo de una sola pasada.</li>
+                    </ul>
+
+                    <p class="texto">A continuacion voy a dejar el codigo de ambas soluciones</p>
+                    <p class="texto"><strong>Codigo Solucion por Fuerza Bruta O(n²)</strong></p>
+                    <!--por ahora solo puedo tenerlo asi y se vea bonito y acomodado-->
+                    <pre class="p-3 rounded-5"><code style="font-size: 1rem;">var twoSum = function(nums, target) {
+    for (let i = 0; i < nums.length; i++) {
+        for (let j = i + 1; j < nums.length; j++) {
+            if (nums[i] + nums[j] === target) {
+                return [i, j];
+            }
+        }
+    }
+};</code></pre>
+                    <p class="texto"><strong>Codigo solucion por Hash Map O(n)</strong></p>
+                    <!--misma situacion, por ahora fue todo lo que pude hacer, no esta desordenado-->
+                    <pre class="p-3 rounded-5"><code style="font-size: 1rem;">var twoSum = function(nums, target) {
+    let arreglo = {};
+    let a;
+    for(let i = 0; i < nums.length; i++){
+        a = target - nums[i];
+        if(a in arreglo)
+        {
+            return [arreglo[a], i];
+        }
+        else
+        {
+            arreglo[nums[i]] = i
+        }
+    }
+};</code></pre>
+                </div>
+                <div class="flex-shrink-0" style="width: 350px;">
+                    <div class="tarjeta">
+                        <div class="animacion">
+                            <div class="delante">
+                                <img src="image/principal/twosum.png" class="imagenestilo" alt="Foto de twosum">
+                            </div>
+                            <div class="atras rounded-4 d-flex align-items-center justify-content-center">
+                                <a class="enlace" href="https://leetcode.com/problems/add-two-numbers/description/">Ver
+                                    ejercicio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <p class="subtitulo">2.ADD TWO NUMBER</p>
+            <div class="d-flex flex-column md:flex-row align-items-start gap-4">
+                <div class="flex-grow-1">
+                    <p class="texto"><strong>Dificultad:</strong> Medio</p>
+                    <p class="texto"><strong>Categoria:</strong> Linked list</p>
+                    <p class="texto"><strong>Descripcion:</strong></p>
+                    <p class="texto">Este ejercicio ya nos sube un poquito el nivel y bueno, el objetivo es bastante
+                        sencillo: sumar dos números representados por listas enlazadas que están al revés, aunque sacar
+                        los números, sumarlos normal y volverlos a meter lo resuelve (a medias), aquí el reto verdadero
+                        es lograrlo sumando nodo por nodo, si nos volvemos un poco analiticos es la introducción ideal
+                        al manejo de punteros y memoria, ya que demuestra cómo llevar un "acarreo" baja la complejidad
+                        de tiempo a <em>O(max(m,n))</em> y evita desbordamientos.</p>
+                    <p class="texto"><strong>Explicacion: </strong></p>
+                    <p class="texto">Nos dan dos listas con números al revés, por ejemplo <code>[2, 4, 3]</code> y
+                        <code>[5, 6, 4]</code> (que serían el 342 y 465) entonces lo que realmente queremos es sumarlos
+                        y devolver otra lista igual al revés, en los ejemplos la respuesta seria <code>[7, 0, 8]</code>
+                        porque 342 y 465 sumados nos van a dar 807.
+                    </p>
+                    <p class="texto">lo que me dijo mi logica fue hay que sumar. Entonces si esoy iterando y me
+                        encuentro en un par de nodos, solo necesito sumarlos más lo que "llevo" que sería el acarreo,
+                        que basicamente para calcularlo seria tan sencillo como sacar el residuo para el nodo nuevo y
+                        dividir entre 10 para el siguiente acarreo.
+                    </p>
+                    <ul>
+                        <li class="texto"><strong>Forma por Fuerza Bruta:</strong>Lo primero que se nos ocurre es
+                            extraer los números
+                            completos, sumarlos matemáticamente y volver a crear una lista. Funciona con números
+                            chiquitos, pero esto a la larga se ve feo y te da error si contamos con números de 100
+                            dígitos porque JavaScript no los soporta nativamente. MAAAAL
+                        </li>
+                        <li class="texto"><strong>Forma optima Nodo por Nodo COMPLEJIDAD
+                                <em>O(max(m,n))</em>:</strong>Decidi usar un
+                            nodo base (resultado) y mi variable acarreo, por cada par de nodos que leo, los sumo con mi
+                            acarreo, reviso la suma y digo: <em>¿Se pasa de 9?</em>. Si la respuesta es un sí, guardo el
+                            residuo y paso un 1 de acarreo al siguiente nodo, en caso de que sea un No, entonces guardo
+                            la suma y el acarreo es 0. Esta es una forma para resolverlo de una sola pasada. LISTO
+                        </li>
+                    </ul>
+
+                    <p class="texto">A continuacion se escribe la solucion de ambas formas en codigo:</p>
+                    <p class="texto"><strong>Codigo solucion optima de Nodo por Nodo:</strong></p>
+
+                    <pre class="p-3 rounded-5"><code style="font-size: 1rem;">var addTwoNumbers = function(l1, l2) {
+    let acarreo, suma, valor, val_l1, val_l2;
+    acarreo = suma = 0
+   
+    let resultado = new ListNode()
+    let actualR = resultado   
+    
+    while(l1 !== null || l2 !== null || acarreo != 0)
+    {
+        val_l1 = (l1 === null) ? 0:l1.val
+        val_l2 = (l2 === null) ? 0:l2.val
+        
+        suma = val_l1 + val_l2 + acarreo
+        if(suma > 9)
+        {
+            valor = suma %10
+            acarreo = Math.floor(suma / 10)
+        } else{
+            valor = suma %10
+            acarreo = 0
+        }
+        actualR.next = new ListNode(valor)
+        actualR=actualR.next
+        
+        if(l1 !== null){ l1 = l1.next }
+        if(l2 !== null){ l2 = l2.next }
+    }
+    return resultado.next
+};</code></pre>
+
+                </div>
+                <div class="flex-shrink-0" style="width: 350px;">
+                    <div class="tarjeta">
+                        <div class="animacion">
+                            <div class="delante">
+                                <img src="image/principal/addtwonumber.png" class="imagenestilo"
+                                    alt="Foto de addtwonumber">
+                            </div>
+                            <div class="atras rounded-4 d-flex align-items-center justify-content-center">
+                                <a class="enlace" href="https://leetcode.com/problems/add-two-numbers/description/">Ver
+                                    ejercicio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <p class="subtitulo">3.LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS</p>
+            <div class="d-flex flex-column md:flex-row align-items-start gap-4">
+                <div class="flex-grow-1">
+                    <p class="texto"><strong>Dificultad:</strong> Medio</p>
+                    <p class="texto"><strong>Categoria:</strong> Staff | Hash Table | String | Sliding Window</p>
+                    <p class="texto"><strong>Descripcion:</strong></p>
+                    <p class="texto">Este ejercicio es buenisimo y bueno, el objetivo es bastante sencillo: encontrar el
+                        pedazo de texto continuo más largo sin que se repita ninguna letra, aunque checar todas las
+                        combinaciones posibles con ciclos anidados lo resuelve, aqui el reto verdadero es lograrlo dando
+                        una sola vuelta al texto, si nos volvemos un poco analiticos es la introducción ideal al
+                        concepto de Ventana Deslizante (Sliding Window), ya que demuestra cómo el uso de un Set en
+                        JavaScript baja la complejidad de tiempo a <em>O(n)</em> y acelera drásticamente la ejecución.
+                    </p>
+
+                    <p class="texto"><strong>Explicacion: </strong></p>
+                    <p class="texto">Nos dan una cadena de texto, por ejemplo <code>"pwwkew"</code>, entonces lo que
+                        realmente queremos es sacar el tamaño del mayor trozo sin letras repetidas, en los ejemplos la
+                        respuesta seria <code>3</code> porque el trozo es "wke".</p>
+
+                    <p class="texto">Siguiendo lo que me dijo mi logica fue <strong>usar dos punteros (izq y
+                            der)</strong>. Entonces si esoy iterando con el puntero derecho y ahorita me encuentro en
+                        una letra que ya tengo, solo necesito empezar a borrar desde la izquierda (moviendo el puntero
+                        izq) que basicamente para calcularlo seria tan sencillo como ir eliminando hasta que la letra
+                        repetida desaparezca de mi memoria.
+                    </p>
+                    <ul>
+                        <li class="texto"><strong>Forma por Fuerza Bruta COMPLEJIDAD <em>O(n³)</em>.</strong>Lo primero
+                            que se
+                            nos ocurre es meter un montón de ciclos <code>for</code>. Tomamos un pedazo de texto y
+                            revisamos letra por letra para ver si hay duplicados, pero NOOOOOO, esto es super lentisimo
+                            y la compu se congela si contamos con textos de miles de caracteres. MAAAAL</li>
+                        </li>
+                        <li class="texto"><strong>Forma optima Sliding Window con Set COMPLEJIDAD <em>O(n)</em></strong>
+                            Decidi
+                            usar un <code>Set</code> vacio como si fuera mi memoria, por cada letra que leo con
+                            <code>der</code>, reviso mi Set y digo: <em>¿Ya pase por esta letra antes?</em>. Si la
+                            respuesta es un sí, meto un while y voy borrando letras por la izquierda hasta matar al
+                            duplicado, en caso de que sea un No, entonces guardo la letra, calculo el tamaño de mi
+                            ventana y actualizo mi máximo. LISTO, y devolvemos la longitud maxima resuelto de una sola
+                            pasada. Algo bastante sencillo ahora que lo veo
+                        </li>
+                        </li>
+                    </ul>
+
+                    <p class="texto">A continuacion se escribe la solucion de ambas formas en codigo:</p>
+                    <p class="texto"><strong>Codigo de la solucion por Sliding Window <em>O(n)</em></strong></p>
+
+                    <pre class="p-3 rounded-5"><code style="font-size: 1rem;">var lengthOfLongestSubstring = function(s) {
+    const caracteres= new Set();
+    let der, izq, maximo;
+    izq = maximo = der = 0;
+    
+    for(der; der < s.length; der++) {
+        while (caracteres.has(s[der])) {
+            caracteres.delete(s[izq]);
+            izq++;
+        }
+        
+        caracteres.add(s[der]);
+        
+        if ((der - izq + 1) > maximo) {
+            maximo = (der - izq + 1);
+        }
+    }
+    return maximo;
+};</code></pre>
+
+                </div>
+                <div class="flex-shrink-0" style="width: 350px;">
+                    <div class="tarjeta">
+                        <div class="animacion">
+                            <div class="delante">
+                                <img src="image/principal/longest.png" class="imagenestilo" alt="Foto de longest">
+                            </div>
+                            <div class="atras rounded-4 d-flex align-items-center justify-content-center">
+                                <a class="enlace"
+                                    href="https://leetcode.com/problems/longest-substring-without-repeating-characters/description/">Ver
+                                    ejercicio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <p class="subtitulo">4.MEDIAN OF TWO SORTED ARRAYS</p>
+            <div class="d-flex flex-column md:flex-row align-items-start gap-4">
+                <div class="flex-grow-1">
+                    <p class="texto"><strong>Dificultad:</strong> Dificil</p>
+                    <p class="texto"><strong>Categorias:</strong> Mid Level | Array | Binary Search | Divide and Conquer
+                    </p>
+                    <p class="texto"><strong>Descripcion:</strong></p>
+                    <p class="texto">Este ejercicio tiene una dificultad de nivel dificil de leetcode, el objetivo es
+                        bastante intimidante pero interesante: encontrar la mediana de dos arreglos que ya estan
+                        ordenados. Aunque juntar ambos arreglos en uno solo, ordenarlos y sacar la mitad lo resuelve,
+                        aqui el reto verdadero es lograrlo sin fusionarlos, si nos volvemos analiticos es un inicio a la
+                        busqueda binaria un tanto avanzada, ya que demuestra como lograr hacer particiones virtuales en
+                        los arreglos y esto baja la complejidad de tiempo a <em>O(log(min(m,n)))</em> y esto mejora
+                        bastante la velocidad al momento de ejecutar.</p>
+
+                    <p class="texto"><strong>Explicacion:</strong></p>
+                    <p class="texto">Este ejercicio fue un reto bastante complejo JAJAJA, nos dan dos arreglos, por
+                        ejemplo <code>[1, 3]</code> y <code>[2]</code>, entonces lo que realmente queremos es encontrar
+                        el numero que queda exactamente en medio si estuvieran juntos de forma ordenada, en los ejemplos
+                        la respuesta seria <code>2</code>.
+                    </p>
+
+                    <p class="texto">Siguiendo lo que me dijo mi lógica fue <strong>partir los arreglos por la
+                            mitad</strong>. Entonces si estoy iterando y ahorita me encuentro haciendo particiones,
+                        solo necesito asegurar que todos los números a mi izquierda sean menores que los de mi derecha,
+                        que básicamente para calcularlo sería tan sencillo como mover mis particiones usando búsqueda
+                        binaria sobre el arreglo más chiquito.
+                    </p>
+
+                    <ul>
+                        <li class="texto"><strong>Forma por Fuerza Bruta COMPLEJIDAD <em>O(m+n)</em>.</strong> Lo
+                            primero que se me ocurre es
+                            usar arreglos nuevos para fusionar todo, o recorrer ambos con dos punteros hasta llegar a la
+                            mitad, pero NOOOOOO, esto gasta memoria extra o tiempo lineal, y rompe la regla del reto que
+                            pide tiempo logarítmico. MAAAAL
+                        </li>
+                        <li class="texto"><strong>Forma optima Búsqueda Binaria COMPLEJIDAD
+                                <em>O(log(min(m,n)))</em></strong> Decidí hacer
+                            una función <code>limite</code> para no salirme de los bordes y no pelear con índices fuera
+                            de rango. Hago la búsqueda binaria sobre el arreglo más pequeño. Por cada corte que hago,
+                            reviso mis lados y digo: <em>¿Los de la izquierda son menores o iguales a los de la
+                                derecha?</em>. Si la respuesta es un sí, LISTO, calculo la mediana sacando los máximos y
+                            mínimos (y dividiendo entre 2 si el total es par). En caso de que sea un No, ajusto el
+                            inicio o el fin y sigo cortando.
+                        </li>
+                    </ul>
+
+                    <p class="texto">A continuacion dejo el codigo de la solucion</p>
+                    <p class="texto"><strong>Codigo de solucion por Busqueda Binaria <em>O(log(min(m,n)))</em></strong>
+                    </p>
+                    <pre class="p-3 rounded-5"><code style="font-size: 1rem;"> function limite(arreglo, indices){
+    if(indices < 0) return -Infinity
+    if(indices >= arreglo.length) return Infinity
+     
+    return arreglo[indices]
+}
+ 
+var findMedianSortedArrays = function(nums1, nums2) {
+    let cantidad, izq, peque, grande, inicio, fin, parti1, parti2,
+    izqP, izqG, derP, derG, par = false
+    
+    if (nums1.length > nums2.length)
+     {peque = nums2; grande = nums1}
+    
+    else {peque = nums1; grande = nums2}
+    
+    cantidad = peque.length + grande.length   
+    
+    /*if(cantidad % 2===0)
+    {
+        izq = cantidad/2
+        //der = izq
+        par = true
+    }
+    else
+    {
+        izq = Math.floor(cantidad/2) + 1
+        //der = cantidad - izq
+    }*/
+     
+    par = (cantidad % 2 === 0)
+     
+    izq = par ? cantidad/2 : Math.floor(cantidad/2) +1
+    
+    inicio = 0
+    fin = peque.length
+    
+    while(inicio <= fin)
+    {
+        parti1 = Math.floor((inicio+fin)/2)
+        parti2 = izq - parti1
+       
+        izqP = limite(peque, parti1 - 1)
+        izqG = limite(grande, parti2 - 1)
+       
+        derP = limite(peque, parti1)
+        derG = limite(grande, parti2)
+       
+        if(izqP <= derG && izqG <= derP)
+        {
+            //aquí calculo la mediana
+            return par ? (Math.max(izqP, izqG) + Math.min(derP, derG))/2 : 
+            Math.max(izqP, izqG)
+            /*if(par)
+            {
+               return (Math.max(izqP, izqG) +Math.min(derP, derG))/2    
+            }
+            else
+            {
+               return Math.max(izqP, izqG)
+            }*/
+        }
+        else
+        {
+            if(izqP > derG)
+            {
+                fin = parti1 - 1
+            }
+            else
+            {
+                inicio = parti1 + 1
+            }
+        }
+    }
+    
+    return 0
+};</code></pre>
+                </div>
+                <div class="flex-shrink-0" style="width: 350px;">
+                    <div class="tarjeta">
+                        <div class="animacion">
+                            <div class="delante">
+                                <img src="image/principal/median_of_two_sorte_darrays.png" class="imagenestilo"
+                                    alt="Foto de median_of_two_sorte_darrays">
+                            </div>
+                            <div class="atras rounded-4 d-flex align-items-center justify-content-center">
+                                <a class="enlace"
+                                    href="https://leetcode.com/problems/median-of-two-sorted-arrays/description/">Ver
+                                    ejercicio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="py-4" style="background-color: #EBE3D5;">
+        <p class="textopie mb-1">Jaimes Escobar Diego</p>
+        <p class="textopie mb-0">Zacatepec, Morelos a 30 de Octubre del 2026</p>
+    </footer>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
